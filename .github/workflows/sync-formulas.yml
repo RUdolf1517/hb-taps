@@ -1,0 +1,43 @@
+name: Sync Homebrew formulas
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-formulas
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Fetch and verify published releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync-formulas.py --write
+
+      - name: Publish changes to the tap
+        run: |
+          git add -- Formula/beer-rs.rb Formula/tafas.rb Formula/tummler.rb Formula/tzim.rb
+          if git diff --cached --quiet; then
+            echo "All formulas are up to date."
+            exit 0
+          fi
+          git diff --cached --check
+          for formula in Formula/{beer-rs,tafas,tummler,tzim}.rb; do
+            ruby -c "$formula"
+          done
+          git config user.name RUdolf1517
+          git config user.email 132206435+RUdolf1517@users.noreply.github.com
+          git commit -m "Sync Homebrew formulas with published releases"
+          git push origin HEAD:main
