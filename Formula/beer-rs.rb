@@ -1,8 +1,8 @@
 class BeerRs < Formula
   desc "Terminal beer simulator with sloshing physics and window tracking"
   homepage "https://github.com/RUdolf1517/beer-rs"
-  url "https://github.com/RUdolf1517/beer-rs/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "4b7efb7c21d5dae60d54962636a36b6f57a00e559b86d35b44ecaba699c08490"
+  url "https://github.com/RUdolf1517/beer-rs/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "04dfeb430a355ac9b3fa94015981281a8adbca7bc291b91d21b8a5cdf62af108"
   license "GPL-3.0-or-later"
 
   depends_on "rust" => :build
