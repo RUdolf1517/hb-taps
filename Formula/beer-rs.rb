@@ -8,6 +8,7 @@ class BeerRs < Formula
   depends_on "rust" => :build
 
   def install
+    ENV.prepend_path "PATH", Formula["rust"].opt_bin
     system "cargo", "install", *std_cargo_args
     mv bin/"beer", bin/"beer-rs"
   end
