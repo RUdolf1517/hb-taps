@@ -13,7 +13,7 @@ import tomllib
 
 OWNER = "RUdolf1517"
 FORMULA_DIR = Path(__file__).resolve().parents[1] / "Formula"
-PACKAGES = {"tzim": "musl", "tafas": "musl", "tummler": "gnu"}
+PACKAGES = {"tzim": "musl", "tafas": "musl", "tummler": "gnu", "pi-clock": "gnu"}
 VERSION = re.compile(r'^  version "((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))"$', re.M)
 PAIR = re.compile(r'^\s*url "([^"]+\.tar\.gz)"\s+sha256 "([a-f0-9]{64})"$', re.M)
 BEER_URL = re.compile(
@@ -75,7 +75,8 @@ def upstream(package):
     if content.get("encoding") != "base64":
         raise ValueError(f"{package}: expected base64 formula content")
     raw = base64.b64decode(content["content"]).decode("utf-8")
-    start = re.search(rf"^class {package.capitalize()} < Formula$", raw, re.M)
+    class_name = "".join(part.capitalize() for part in package.split("-"))
+    start = re.search(rf"^class {class_name} < Formula$", raw, re.M)
     if start is None:
         raise ValueError(f"{package}: unexpected formula class")
     return raw[start.start():]

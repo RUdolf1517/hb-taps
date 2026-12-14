@@ -28,13 +28,13 @@ jobs:
 
       - name: Publish changes to the tap
         run: |
-          git add -- Formula/beer-rs.rb Formula/tafas.rb Formula/tummler.rb Formula/tzim.rb
+          git add -- Formula/beer-rs.rb Formula/pi-clock.rb Formula/tafas.rb Formula/tummler.rb Formula/tzim.rb
           if git diff --cached --quiet; then
             echo "All formulas are up to date."
             exit 0
           fi
           git diff --cached --check
-          for formula in Formula/{beer-rs,tafas,tummler,tzim}.rb; do
+          for formula in Formula/{beer-rs,pi-clock,tafas,tummler,tzim}.rb; do
             ruby -c "$formula"
           done
           git config user.name RUdolf1517
